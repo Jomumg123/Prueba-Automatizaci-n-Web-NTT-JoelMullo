@@ -23,19 +23,19 @@ public class LoginStepDefinition {
     @Given("estoy en la página de la tienda")
     public void estoy_en_la_página_de_la_tienda() {
         driver.get("https://qalab.bensg.com/store");
+
+        // Limpiar cookies (Para que el Escenario 2 no encuentre la sesión del Escenario 1)
+        driver.manage().deleteAllCookies();
+        driver.navigate().refresh();
+
+        loginSteps = new LoginSteps(driver);
     }
 
     @And("me logueo con mi usuario {string} y clave {string}")
     public void me_logueo_con_mi_usuario_y_clave(String usuario, String clave) {
-        // SOLUCIÓN: Inicializamos loginPage usando PageFactory
-        // Esto "llena" la variable loginPage para que no sea null
         loginPage = PageFactory.initElements(driver, LoginPage.class);
         loginSteps = new LoginSteps(driver);
-
-        // Ahora sí, primero hacemos clic en el botón de la página principal
         loginPage.botonIrALogin.click();
-
-        // Luego procedemos con el login
         loginSteps.escribirUsuario(usuario);
         loginSteps.escribirClave(clave);
         loginSteps.darClickEnLogin();
