@@ -4,7 +4,7 @@ Feature: Product - Store
   @EscenarioExitoso
   Scenario: Validación del precio de un producto
     Given estoy en la página de la tienda
-    And me logueo con mi usuario "edisson_mg97@hotmai..com" y clave "Jm123456789@"
+    And me logueo con mi usuario "edisson_mg97@hotmail.com" y clave "Jm123456789@"
     When navego a la categoria "Clothes" y subcategoria "Men"
     And agrego 2 unidades del primer producto al carrito
     Then valido en el popup la confirmación del producto agregado
